@@ -27,7 +27,11 @@
            (make-channel-introduction
             "b1fe5aaff3ab48e798a4cce02f0212bc91f423dc"
             (openpgp-fingerprint
-             "CA4F 8CF4 37D7 478F DA05  5FD4 4213 7701 1A37 8446")))))
+             "CA4F 8CF4 37D7 478F DA05  5FD4 4213 7701 1A37 8446"))))
+         (channel
+          (name 'cedb)
+          (url "https://github.com/fredericboileau/guix-packages")
+          (branch "main")))
    %default-channels))
 
 (define %my-os
@@ -64,6 +68,8 @@
                    "neovim"
                    "keychain"
                    "weechat"
+                   "oils-for-unix"
+                   "emacs-vterm"
 
                    "swayfx"
                    "waybar"
@@ -73,6 +79,12 @@
                    "fontconfig"
                    "font-hack"
 
+                   "perl"
+                   "make"
+                   "cmake"
+                   "gcc-toolchain"
+                   "libtool"
+                   "libvterm"
                    "node"
 
                    "firefox"
@@ -100,7 +112,7 @@
               (guix-configuration
                (inherit config)
                (channels my-channels)
-               (guix (guix-for-channels my-channels))
+                                        ;(guix (guix-for-channels my-channels))
                (substitute-urls
                 (append (list "https://substitutes.nonguix.org"
                               "https://guix.bordeaux.inria.fr")
@@ -149,5 +161,5 @@
 
 ((nonguix-transformation-nvidia
   #:driver nvda-580
-  #:configure-xorg? #t)
+  #:configure-xorg? #f)
  %my-os)
