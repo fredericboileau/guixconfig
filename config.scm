@@ -31,7 +31,12 @@
          (channel
           (name 'cedb)
           (url "https://github.com/fredericboileau/guix-packages")
-          (branch "main")))
+          (branch "main")
+          (introduction
+           (make-channel-introduction
+            "02f5844dcc80b0a41409ba7da25c98024de63fd2"
+            (openpgp-fingerprint
+             "72C4 EEA7 98BA 6940 E6FC CD79 9825 C4EE C84D 24DC")))))
    %default-channels))
 
 (define %my-os
@@ -63,6 +68,8 @@
                    "ripgrep"
                    "bat"
                    "fzf"
+                   "curl"
+                   "wget"
                    "starship"
                    "emacs"
                    "neovim"
@@ -70,14 +77,18 @@
                    "weechat"
                    "oils-for-unix"
                    "emacs-vterm"
+                   "gnupg"
+                   "pinentry-tty"
 
                    "swayfx"
                    "waybar"
                    "rofi"
                    "foot"
                    "alacritty"
+                   "wl-clipboard"
                    "fontconfig"
                    "font-hack"
+                   "librewolf"
 
                    "perl"
                    "make"
@@ -87,8 +98,10 @@
                    "libvterm"
                    "node"
 
+                   "claude-code"
                    "firefox"
-                   "google-chrome-beta"))
+                   "google-chrome-beta"
+                   ))
             %base-packages))
 
    ;; Below is the list of system services.  To search for available
